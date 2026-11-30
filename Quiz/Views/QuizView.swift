@@ -164,8 +164,11 @@ private struct ChoiceButton: View {
     var body: some View {
         Button {
             withAnimation(.snappy) { session.answer(index) }
-            // 正誤は色とアイコンでしか出ないので、VoiceOver には言葉で伝える
-            AccessibilityNotification.Announcement(announcement).post()
+            // 正誤は色とアイコンでしか出ないので、VoiceOver には言葉で伝える。
+            // ボタンの読み上げに上書きされないよう優先度を上げる
+            var message = AttributedString(announcement)
+            message.accessibilitySpeechAnnouncementPriority = .high
+            AccessibilityNotification.Announcement(message).post()
         } label: {
             HStack(spacing: 12) {
                 Text(text)
