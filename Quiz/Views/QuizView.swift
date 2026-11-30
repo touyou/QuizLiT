@@ -164,6 +164,8 @@ private struct ChoiceButton: View {
     var body: some View {
         Button {
             withAnimation(.snappy) { session.answer(index) }
+            // 正誤は色とアイコンでしか出ないので、VoiceOver には言葉で伝える
+            AccessibilityNotification.Announcement(announcement).post()
         } label: {
             HStack(spacing: 12) {
                 Text(text)
@@ -174,7 +176,7 @@ private struct ChoiceButton: View {
                 Image(systemName: resultIcon ?? "circle")
                     .font(.title3)
                     .opacity(resultIcon == nil ? 0 : 1)
-                    .accessibilityHidden(resultIcon == nil)
+                    .accessibilityHidden(true)
             }
             .foregroundStyle(tint ?? .primary)
             .padding(18)
@@ -189,7 +191,20 @@ private struct ChoiceButton: View {
         }
         .buttonStyle(.plain)
         .disabled(isAnswered)
+        .accessibilityValue(accessibilityResult)
         .accessibilityIdentifier(identifier)
+    }
+
+    private var announcement: String {
+        let answer = session.current.answerIndex
+        return index == answer ? "正解" : "不正解。正解は \(session.current.choices[answer])"
+    }
+
+    private var accessibilityResult: String {
+        guard let selected = session.selectedChoice else { return "" }
+        if index == session.current.answerIndex { return "正解" }
+        if index == selected { return "選んだ答え、不正解" }
+        return ""
     }
 
     /// 選択肢の accessibility identifier。
