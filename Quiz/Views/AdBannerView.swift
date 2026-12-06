@@ -1,20 +1,11 @@
-//
-//  AdBannerView.swift
-//  Quiz
-//
-//  Google Mobile Ads のバナーを SwiftUI に埋め込むためのラッパー。
-//
-
 import SwiftUI
 import GoogleMobileAds
 import os
 
-/// バナー広告のユニットID（旧版から流用）。
 enum AdUnit {
     static let homeBanner = "ca-app-pub-2853999389157478/2042602869"
 }
 
-/// 標準バナー（320×50）を表示する SwiftUI ビュー。
 struct AdBannerView: UIViewControllerRepresentable {
     let adUnitID: String
 
@@ -39,7 +30,6 @@ struct AdBannerView: UIViewControllerRepresentable {
     }
 }
 
-/// バナーを保持し、自身を rootViewController として広告を読み込む。
 final class BannerViewController: UIViewController {
     private let adUnitID: String
     private let bannerView = BannerView(adSize: AdSizeBanner)

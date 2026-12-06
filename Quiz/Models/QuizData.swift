@@ -1,17 +1,10 @@
-//
-//  QuizData.swift
-//  Quiz
-//
-//  固定問題の静的データ。毎回この中から一部を選んで出題する。
-//
+// 固定問題の静的データ。毎回この中から一部を選んで出題する。
 
 import Foundation
 
 enum QuizData {
-    /// 全カテゴリの全問題。
     static let allQuestions: [Question] = basic + iphone + algorithm
 
-    /// 1 回のプレイで出題する問題数。
     static let questionsPerSession = 10
 
     /// 指定したカテゴリから、1 回分の問題をランダムに選んで返す。選択肢の並びも毎回入れ替える。

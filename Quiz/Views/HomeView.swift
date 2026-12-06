@@ -1,10 +1,3 @@
-//
-//  HomeView.swift
-//  Quiz
-//
-//  出題カテゴリを選んでクイズを開始するトップ画面。
-//
-
 import SwiftUI
 import AppIntents
 
@@ -120,7 +113,6 @@ struct HomeView: View {
         }
     }
 
-    /// App Intents（Siri / Spotlight）からの起動要求を処理する。
     private func handleLaunch(_ request: QuizLauncher.Request?) {
         guard let request else { return }
         launcher.pending = nil
@@ -147,7 +139,6 @@ private struct HomeHeader: View {
     }
 }
 
-/// 情報画面（バージョン・評価・プライバシーポリシーなど）の入口。広告のプライバシー設定もこの中にある。
 private struct AboutButton: View {
     @State private var isShowingAbout = false
 
@@ -268,7 +259,6 @@ private struct GeneratingOverlay: View {
     }
 }
 
-/// カテゴリ選択カード。選択状態は枠線とチェックで表現する。
 private struct CategoryCard: View {
     let category: QuizCategory
     let isSelected: Bool

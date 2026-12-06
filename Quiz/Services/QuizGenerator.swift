@@ -1,10 +1,4 @@
-//
-//  QuizGenerator.swift
-//  Quiz
-//
-//  Foundation Models でクイズを生成するサービス。
-//  iOS 27 以降は Private Cloud Compute のモデルを優先し、使えないときはオンデバイスに戻る。
-//
+// iOS 27 以降は Private Cloud Compute のモデルを優先し、使えないときはオンデバイスに戻る。
 
 import Foundation
 import FoundationModels
@@ -12,7 +6,6 @@ import FoundationModels
 @MainActor
 @Observable
 final class QuizGenerator {
-    /// この端末で AI 出題が利用可能か。
     static var isAvailable: Bool {
         isPrivateCloudAvailable || isOnDeviceAvailable
     }
@@ -32,7 +25,6 @@ final class QuizGenerator {
         }
     }
 
-    /// 生成中かどうか。ローディング表示に使う。
     private(set) var isGenerating = false
 
     private static let instructions = """
@@ -45,7 +37,6 @@ final class QuizGenerator {
         - 選択肢は簡潔にする。
         """
 
-    /// 指定テーマのクイズを生成し、既存の Question 配列に変換して返す。
     func makeQuestions(theme: String, count: Int = 5) async throws -> [Question] {
         isGenerating = true
         defer { isGenerating = false }

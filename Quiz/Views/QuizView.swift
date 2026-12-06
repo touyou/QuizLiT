@@ -1,10 +1,3 @@
-//
-//  QuizView.swift
-//  Quiz
-//
-//  問題文と3択を表示し、回答を受け付ける画面。
-//
-
 import SwiftUI
 
 struct QuizView: View {
@@ -37,7 +30,6 @@ struct QuizView: View {
             }
             .arrangementViewStyle(.split)
         } else {
-            // iOS 27.1 未満向けの縦積みレイアウト。
             ScrollableIfNeeded {
                 VStack(spacing: 24) {
                     QuizProgressHeader(session: session)
@@ -76,7 +68,6 @@ private struct QuestionPane: View {
     }
 }
 
-/// 選択肢と、回答後に出る「次の問題へ」ボタン。
 private struct AnswerControls: View {
     let session: QuizSession
 
@@ -210,7 +201,6 @@ private struct ChoiceButton: View {
         return ""
     }
 
-    /// 選択肢の accessibility identifier。
     /// スクリーンショット撮影中だけ、UI テストが正解を選べるよう正解の選択肢に印を付ける。
     private var identifier: String {
         if ScreenshotFixture.isActive && index == session.current.answerIndex {
@@ -219,7 +209,6 @@ private struct ChoiceButton: View {
         return "choice-\(index)"
     }
 
-    /// 回答後の選択肢の色付け。正解=緑、誤答（選択したもの）=赤。
     private var tint: Color? {
         guard let selected = session.selectedChoice else { return nil }
         if index == session.current.answerIndex { return .green }

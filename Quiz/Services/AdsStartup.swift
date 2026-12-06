@@ -1,10 +1,3 @@
-//
-//  AdsStartup.swift
-//  Quiz
-//
-//  広告 SDK を同意（UMP）と ATT の結果が出てから起動するための共有状態。
-//
-
 import AppTrackingTransparency
 import GoogleMobileAds
 import Observation
