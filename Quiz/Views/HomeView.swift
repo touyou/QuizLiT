@@ -143,10 +143,6 @@ private struct HomeHeader: View {
                 .scaledToFit()
                 .frame(height: 96)
                 .padding(.top, 24)
-
-            Text("挑戦するジャンルを選んでスタート")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
         }
     }
 }
@@ -208,10 +204,6 @@ private struct AIQuizSection: View {
             // スクリーンショット撮影中は、撮影する Mac で Apple Intelligence が使えるかに左右されないよう、
             // 利用できる端末での表示に揃える。
             if QuizGenerator.isAvailable || ScreenshotFixture.isActive {
-                Text("テーマを入力すると、AIがオリジナル問題を作ります。入力したテーマは Apple の Private Cloud Compute で処理されることがあります。問題文・選択肢・正誤は自動生成のため誤りを含むことがあり、正しさは保証されません。")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-
                 TextField("例: SwiftUI、再帰、正規表現", text: $theme)
                     .focused(isThemeFocused)
                     .padding(14)
@@ -227,6 +219,10 @@ private struct AIQuizSection: View {
                             .disabled(generator.isGenerating)
                         }
                     }
+
+                Text("入力したテーマは Apple の Private Cloud Compute で処理されることがあります。")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
 
                 Button(intent: StartAIQuizIntent(theme: theme)) {
                     Label("AIで問題を作る", systemImage: "wand.and.stars")
@@ -272,7 +268,7 @@ private struct GeneratingOverlay: View {
     }
 }
 
-/// カテゴリ選択カード。選択状態は枠線とチェックで表現する。
+/// カテゴリ選択カード。ジャンルの色はアイコンだけに使い、選択の印はジャンルによらず 1 色にする。
 private struct CategoryCard: View {
     let category: QuizCategory
     let isSelected: Bool
@@ -294,14 +290,14 @@ private struct CategoryCard: View {
 
                 Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
                     .font(.title3)
-                    .foregroundStyle(isSelected ? category.tint : .secondary)
+                    .foregroundStyle(isSelected ? Color.indigo : .secondary)
             }
             .padding(20)
             .frame(maxWidth: .infinity)
             .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 22))
             .overlay {
                 RoundedRectangle(cornerRadius: 22)
-                    .stroke(category.tint, lineWidth: isSelected ? 2 : 0)
+                    .stroke(.indigo, lineWidth: isSelected ? 2 : 0)
             }
         }
         .buttonStyle(.plain)
