@@ -57,9 +57,15 @@ private struct ResultContent: View {
                 .accessibilityIdentifier("resultTitle")
 
             VStack(spacing: 8) {
-                Text("\(session.correctCount) / \(session.total) 問正解")
-                    .font(.system(size: scoreSize, weight: .heavy, design: .rounded))
-                    .foregroundStyle(.primary)
+                HStack(alignment: .firstTextBaseline, spacing: 6) {
+                    Text("\(session.correctCount) / \(session.total)")
+                        .font(.system(size: scoreSize, weight: .heavy, design: .rounded))
+                        .foregroundStyle(.primary)
+                    Text("問正解")
+                        .font(.system(size: scoreSize * 0.5, weight: .bold, design: .rounded))
+                        .foregroundStyle(.secondary)
+                }
+                .accessibilityElement(children: .combine)
 
                 Text(comment)
                     .font(.headline)
