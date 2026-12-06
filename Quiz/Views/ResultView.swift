@@ -1,10 +1,3 @@
-//
-//  ResultView.swift
-//  Quiz
-//
-//  正解数と評価コメントを表示する結果画面。
-//
-
 import StoreKit
 import SwiftUI
 

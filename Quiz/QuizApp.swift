@@ -1,10 +1,3 @@
-//
-//  QuizApp.swift
-//  Quiz
-//
-//  SwiftUI ライフサイクルのエントリポイント。
-//
-
 import SwiftUI
 import AppIntents
 import AppTrackingTransparency

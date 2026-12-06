@@ -1,10 +1,3 @@
-//
-//  LicensesView.swift
-//  Quiz
-//
-//  同梱しているライブラリのライセンス。一覧から選ぶと全文を出す。
-//
-
 import SwiftUI
 
 struct LicensesView: View {

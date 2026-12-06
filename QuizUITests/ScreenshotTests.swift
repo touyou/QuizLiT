@@ -1,15 +1,9 @@
-//
-//  ScreenshotTests.swift
-//  QuizUITests
-//
-//  App Store 提出用のスクリーンショットを撮る。挙動のテストではなく、各画面まで操作して画像を添付するだけ。
-//  `scripts/capture_screenshots.sh` が端末・言語ごとに実行し、添付を取り出す。
-//
+// App Store 提出用のスクリーンショットを撮る。挙動のテストではなく、各画面まで操作して画像を添付するだけ。
+// `scripts/capture_screenshots.sh` が端末・言語ごとに実行し、添付を取り出す。
 
 import XCTest
 
 final class ScreenshotTests: XCTestCase {
-    // setUpWithError() で作る XCTest のフィクスチャ。
     private var app: XCUIApplication!
 
     /// iPhone Duo を開いた状態で撮るとき、スクリプトが `TEST_RUNNER_SCREENSHOT_DUO_OPEN=1` で立てる。

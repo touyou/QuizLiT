@@ -1,11 +1,6 @@
-//
-//  QuizIntentTests.swift
-//  QuizUITests
-//
-//  Siri / ショートカットが呼ぶのと同じ App Intent を AppIntentsTesting で実行し、出題画面まで進むかを確かめる。
-//  AppIntentsTesting は動いているアプリのプロセスで Intent を実行するため、UI テストのバンドルに置く。
-//  署名なし（CODE_SIGNING_ALLOWED=NO）で `test` すると全件が Code=803 で失敗する。Xcode か署名ありで実行する。
-//
+// Siri / ショートカットが呼ぶのと同じ App Intent を AppIntentsTesting で実行し、出題画面まで進むかを確かめる。
+// AppIntentsTesting は動いているアプリのプロセスで Intent を実行するため、UI テストのバンドルに置く。
+// 署名なし（CODE_SIGNING_ALLOWED=NO）で `test` すると全件が Code=803 で失敗する。Xcode か署名ありで実行する。
 
 import AppIntentsTesting
 import XCTest

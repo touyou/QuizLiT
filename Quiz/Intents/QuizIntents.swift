@@ -1,10 +1,4 @@
-//
-//  QuizIntents.swift
-//  Quiz
-//
-//  Siri / Spotlight から起動できる App Intents と、そのルーティング。
-//  ホーム画面のスタートボタンと AI 出題ボタンも同じ Intent を通す。
-//
+// ホーム画面のスタートボタンと AI 出題ボタンも同じ Intent を通す。
 
 import AppIntents
 
@@ -43,7 +37,6 @@ extension QuizCategory: AppEnum {
 
 // MARK: - Intents
 
-/// カテゴリを指定してクイズを開始する。
 struct StartCategoryQuizIntent: AppIntent {
     static let title: LocalizedStringResource = "カテゴリを指定してクイズを開始"
     static let description = IntentDescription("選んだカテゴリでクイズを始めます。")
@@ -96,7 +89,6 @@ struct StartMixedQuizIntent: AppIntent {
     }
 }
 
-/// AI 生成クイズを開始する。
 struct StartAIQuizIntent: AppIntent {
     static let title: LocalizedStringResource = "AIクイズを開始"
     static let description = IntentDescription("AIが作るオリジナル問題に挑戦します。テーマを指定すると、そのテーマで問題を作ります。")
@@ -128,7 +120,6 @@ struct StartAIQuizIntent: AppIntent {
     }
 }
 
-/// Siri / ショートカットに伝える失敗の理由。
 enum QuizIntentError: Error, CustomLocalizedStringResourceConvertible {
     case aiUnavailable
 
@@ -158,7 +149,6 @@ struct QuizShortcuts: AppShortcutsProvider {
             shortTitle: "カテゴリ別クイズ",
             systemImageName: "play.fill"
         )
-        // 3 つのカテゴリを全部混ぜた出題。ホームで全部選んでスタートするのと同じ。
         AppShortcut(
             intent: StartMixedQuizIntent(categories: Set(QuizCategory.allCases)),
             phrases: [
