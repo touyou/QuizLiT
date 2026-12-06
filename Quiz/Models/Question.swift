@@ -1,13 +1,5 @@
-//
-//  Question.swift
-//  Quiz
-//
-//  プログラミングクイズのデータモデル。
-//
-
 import SwiftUI
 
-/// 出題カテゴリ。ホーム画面で複数選択できる。
 /// App Intents（AppEnum）が Sendable 準拠を要求するため、定義元でまとめて宣言する。
 enum QuizCategory: String, CaseIterable, Identifiable, Sendable {
     case basic
@@ -16,7 +8,6 @@ enum QuizCategory: String, CaseIterable, Identifiable, Sendable {
 
     var id: String { rawValue }
 
-    /// カテゴリの表示名。
     var title: String {
         switch self {
         case .basic: "プログラミング知識編"
@@ -25,7 +16,6 @@ enum QuizCategory: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
-    /// カテゴリを象徴する SF Symbol。
     var systemImage: String {
         switch self {
         case .basic: "book.closed.fill"
@@ -34,7 +24,6 @@ enum QuizCategory: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
-    /// カテゴリの色。Liquid Glass のティントに使う。
     var tint: Color {
         switch self {
         case .basic: .blue
@@ -44,7 +33,6 @@ enum QuizCategory: String, CaseIterable, Identifiable, Sendable {
     }
 }
 
-/// 一問分のクイズ。
 struct Question: Identifiable, Hashable {
     let id = UUID()
     let text: String
@@ -53,14 +41,11 @@ struct Question: Identifiable, Hashable {
     let answerIndex: Int
     /// 固定問題のカテゴリ。AI 生成問題では nil。
     let category: QuizCategory?
-    /// 進行画面に表示するテーマ名。
     let topicTitle: String
-    /// 進行画面に表示するアイコン（SF Symbol）。
     let topicSymbol: String
 }
 
 extension Question {
-    /// 固定問題用の簡易イニシャライザ。表示情報はカテゴリから補完する。
     init(category: QuizCategory, text: String, choices: [String], answerIndex: Int) {
         self.init(text: text,
                   choices: choices,

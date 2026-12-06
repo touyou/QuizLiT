@@ -1,10 +1,3 @@
-//
-//  ResultView.swift
-//  Quiz
-//
-//  正解数と評価コメントを表示する結果画面。
-//
-
 import StoreKit
 import SwiftUI
 
@@ -57,9 +50,15 @@ private struct ResultContent: View {
                 .accessibilityIdentifier("resultTitle")
 
             VStack(spacing: 8) {
-                Text("\(session.correctCount) / \(session.total) 問正解")
-                    .font(.system(size: scoreSize, weight: .heavy, design: .rounded))
-                    .foregroundStyle(.primary)
+                HStack(alignment: .firstTextBaseline, spacing: 6) {
+                    Text("\(session.correctCount) / \(session.total)")
+                        .font(.system(size: scoreSize, weight: .heavy, design: .rounded))
+                        .foregroundStyle(.primary)
+                    Text("問正解")
+                        .font(.system(size: scoreSize * 0.5, weight: .bold, design: .rounded))
+                        .foregroundStyle(.secondary)
+                }
+                .accessibilityElement(children: .combine)
 
                 Text(comment)
                     .font(.headline)

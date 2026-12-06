@@ -1,13 +1,5 @@
-//
-//  GeneratedQuiz.swift
-//  Quiz
-//
-//  Foundation Models の guided generation で受け取るクイズのスキーマ。
-//
-
 import FoundationModels
 
-/// AI が生成する一問分のクイズ。
 @Generable
 struct GeneratedQuestion {
     @Guide(description: "プログラミングに関するクイズの問題文。日本語で簡潔に。")
@@ -20,7 +12,6 @@ struct GeneratedQuestion {
     let answerIndex: Int
 }
 
-/// AI が生成するクイズ一式。
 @Generable
 struct GeneratedQuiz {
     @Guide(description: "生成したクイズ問題の配列。")
