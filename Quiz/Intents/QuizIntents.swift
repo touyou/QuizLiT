@@ -80,7 +80,7 @@ struct StartMixedQuizIntent: AppIntent {
     }
 
     @MainActor
-    func perform() async throws -> some IntentResult {
+    func perform() async throws -> some IntentResult & ProvidesDialog {
         guard !categories.isEmpty else {
             throw $categories.needsValueError("どのカテゴリで出題しますか？")
         }
