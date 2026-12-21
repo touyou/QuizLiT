@@ -39,7 +39,7 @@ extension QuizCategory: AppEnum {
 
 struct StartCategoryQuizIntent: AppIntent {
     static let title: LocalizedStringResource = "カテゴリを指定してクイズを開始"
-    static let description = IntentDescription("選んだカテゴリでクイズを始めます。")
+    static let description = IntentDescription("アプリを開いて、選んだカテゴリのプログラミングクイズを始めます。")
     static var supportedModes: IntentModes { .foreground(.immediate) }
     @available(iOS 27.0, *)
     static var allowedExecutionTargets: IntentExecutionTargets { [.main] }
@@ -48,20 +48,20 @@ struct StartCategoryQuizIntent: AppIntent {
         Summary("\(\.$category)のクイズを開始")
     }
 
-    @Parameter(title: "カテゴリ")
+    @Parameter(title: "カテゴリ", description: "出題する分野。プログラミング知識編・iPhoneアプリ開発編・アルゴリズム編のどれか")
     var category: QuizCategory
 
     @MainActor
-    func perform() async throws -> some IntentResult {
+    func perform() async throws -> some IntentResult & ProvidesDialog {
         QuizLauncher.shared.pending = .categories([category])
-        return .result()
+        return .result(dialog: "\(category.title)のクイズを始めます。")
     }
 }
 
 /// 複数のカテゴリを混ぜてクイズを開始する。ホーム画面のスタートボタンはこれを通す。
 struct StartMixedQuizIntent: AppIntent {
     static let title: LocalizedStringResource = "カテゴリを混ぜてクイズを開始"
-    static let description = IntentDescription("選んだ複数のカテゴリから混ぜて出題します。")
+    static let description = IntentDescription("アプリを開いて、選んだ複数のカテゴリから問題を混ぜてプログラミングクイズを始めます。")
     static var supportedModes: IntentModes { .foreground(.immediate) }
     @available(iOS 27.0, *)
     static var allowedExecutionTargets: IntentExecutionTargets { [.main] }
@@ -70,7 +70,7 @@ struct StartMixedQuizIntent: AppIntent {
         Summary("\(\.$categories)のクイズを開始")
     }
 
-    @Parameter(title: "カテゴリ")
+    @Parameter(title: "カテゴリ", description: "混ぜて出題する分野。プログラミング知識編・iPhoneアプリ開発編・アルゴリズム編から1つ以上")
     var categories: [QuizCategory]
 
     init() {}
@@ -80,18 +80,18 @@ struct StartMixedQuizIntent: AppIntent {
     }
 
     @MainActor
-    func perform() async throws -> some IntentResult {
+    func perform() async throws -> some IntentResult & ProvidesDialog {
         guard !categories.isEmpty else {
             throw $categories.needsValueError("どのカテゴリで出題しますか？")
         }
         QuizLauncher.shared.pending = .categories(Set(categories))
-        return .result()
+        return .result(dialog: "クイズを始めます。")
     }
 }
 
 struct StartAIQuizIntent: AppIntent {
     static let title: LocalizedStringResource = "AIクイズを開始"
-    static let description = IntentDescription("AIが作るオリジナル問題に挑戦します。テーマを指定すると、そのテーマで問題を作ります。")
+    static let description = IntentDescription("アプリを開いて、AIがその場で作るオリジナルのプログラミングクイズを始めます。テーマを指定すると、そのテーマで問題を作ります。")
     static var supportedModes: IntentModes { .foreground(.immediate) }
     @available(iOS 27.0, *)
     static var allowedExecutionTargets: IntentExecutionTargets { [.main] }
@@ -110,13 +110,16 @@ struct StartAIQuizIntent: AppIntent {
     }
 
     @MainActor
-    func perform() async throws -> some IntentResult {
+    func perform() async throws -> some IntentResult & ProvidesDialog {
         // Apple Intelligence が使えない端末では、アプリを開いても作れないので先に伝える。
         guard QuizGenerator.isAvailable || ScreenshotFixture.isActive else {
             throw QuizIntentError.aiUnavailable
         }
         QuizLauncher.shared.pending = .ai(theme: theme ?? "")
-        return .result()
+        if let theme, !theme.isEmpty {
+            return .result(dialog: "「\(theme)」のAIクイズを作ります。")
+        }
+        return .result(dialog: "AIクイズを作ります。")
     }
 }
 
