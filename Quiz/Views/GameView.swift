@@ -15,6 +15,9 @@ struct GameView: View {
                     ResultView(session: session, onExit: onExit)
                 } else {
                     QuizView(session: session)
+                        .sensoryFeedback(trigger: session.selectedChoice) { _, choice in
+                            choice.map { $0 == session.current.answerIndex ? .success : .error }
+                        }
                 }
             }
             .toolbar {
