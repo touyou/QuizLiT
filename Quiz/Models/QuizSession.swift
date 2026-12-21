@@ -9,6 +9,17 @@ final class QuizSession: Identifiable {
     private(set) var correctCount = 0
     /// 直近に選んだ選択肢のインデックス（回答演出用）。未回答は nil。
     private(set) var selectedChoice: Int?
+    /// 間違えた問題と、そのとき選んだ選択肢。結果画面で見返す用。
+    private(set) var mistakes: [Mistake] = []
+
+    struct Mistake: Identifiable {
+        let question: Question
+        let chosenIndex: Int
+
+        var id: Question.ID { question.id }
+        var chosen: String { question.choices[chosenIndex] }
+        var correct: String { question.choices[question.answerIndex] }
+    }
 
     init(questions: [Question]) {
         self.questions = questions
@@ -26,6 +37,8 @@ final class QuizSession: Identifiable {
         selectedChoice = choice
         if choice == current.answerIndex {
             correctCount += 1
+        } else {
+            mistakes.append(Mistake(question: current, chosenIndex: choice))
         }
     }
 
@@ -38,5 +51,6 @@ final class QuizSession: Identifiable {
         index = 0
         correctCount = 0
         selectedChoice = nil
+        mistakes = []
     }
 }
