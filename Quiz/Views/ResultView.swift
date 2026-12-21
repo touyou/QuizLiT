@@ -84,6 +84,19 @@ private struct ResultContent: View {
                 .tint(.indigo)
                 .foregroundStyle(.white)
 
+                ShareLink(
+                    item: AppLinks.appStore,
+                    subject: Text(verbatim: "Programming Quiz"),
+                    message: Text(shareMessage)
+                ) {
+                    Label("結果を共有", systemImage: "square.and.arrow.up")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 6)
+                }
+                .buttonStyle(.glass)
+                .tint(.indigo)
+
                 Button {
                     onExit()
                 } label: {
@@ -97,6 +110,10 @@ private struct ResultContent: View {
             }
         }
         .readableWidth()
+    }
+
+    private var shareMessage: String {
+        "Programming Quiz の「\(session.current.topicTitle)」で \(session.total) 問中 \(session.correctCount) 問正解しました！"
     }
 
     private var symbolName: String {
