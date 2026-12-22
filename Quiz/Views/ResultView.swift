@@ -84,6 +84,19 @@ private struct ResultContent: View {
                 .tint(.indigo)
                 .foregroundStyle(.white)
 
+                ShareLink(
+                    item: AppLinks.appStore,
+                    subject: Text(verbatim: "Programming Quiz"),
+                    message: Text(shareMessage)
+                ) {
+                    Label("結果を共有", systemImage: "square.and.arrow.up")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 6)
+                }
+                .buttonStyle(.glass)
+                .tint(.indigo)
+
                 Button {
                     onExit()
                 } label: {
@@ -95,8 +108,17 @@ private struct ResultContent: View {
                 .buttonStyle(.plain)
                 .foregroundStyle(.secondary)
             }
+
+            // 見返しは後回しにできるので、ボタンより下に置いて最初の画面からボタンを押せるようにする
+            if !session.mistakes.isEmpty {
+                MistakeReview(mistakes: session.mistakes)
+            }
         }
         .readableWidth()
+    }
+
+    private var shareMessage: String {
+        "Programming Quiz の「\(session.current.topicTitle)」で \(session.total) 問中 \(session.correctCount) 問正解しました！"
     }
 
     private var symbolName: String {
@@ -115,5 +137,58 @@ private struct ResultContent: View {
         case 0.4...: "いい調子！もう一歩でマスター。"
         default: "これから伸びしろたっぷり！復習してみよう。"
         }
+    }
+}
+
+private struct MistakeReview: View {
+    let mistakes: [QuizSession.Mistake]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("間違えた問題")
+                .font(.headline)
+                .foregroundStyle(.primary)
+                .accessibilityAddTraits(.isHeader)
+
+            ForEach(mistakes) { mistake in
+                MistakeRow(mistake: mistake)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+private struct MistakeRow: View {
+    let mistake: QuizSession.Mistake
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(mistake.question.text)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.primary)
+                .multilineTextAlignment(.leading)
+
+            Label {
+                Text("あなたの答え：\(mistake.chosen)")
+            } icon: {
+                Image(systemName: "xmark.circle.fill")
+                    .foregroundStyle(.red)
+            }
+            .font(.subheadline)
+            .foregroundStyle(.secondary)
+
+            Label {
+                Text("正解：\(mistake.correct)")
+            } icon: {
+                Image(systemName: "checkmark.circle.fill")
+                    .foregroundStyle(.green)
+            }
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(.primary)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(18)
+        .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 18))
+        .accessibilityElement(children: .combine)
     }
 }
