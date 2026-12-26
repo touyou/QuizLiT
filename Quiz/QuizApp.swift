@@ -39,6 +39,8 @@ struct QuizApp: App {
             // わずかに早く発火することがあり、その瞬間にダイアログを出すと無音で抑制される。
             // ウィンドウが確実に前面化してから出すため、少し待つ。
             try? await Task.sleep(nanoseconds: 500_000_000)
+            await AgeSignal.shared.resolve()
+            guard !AgeSignal.shared.isKnownMinor else { return }
             // Google の推奨どおり、同意フォーム（必要な地域だけ）を ATT より先に出す。
             await ConsentManager.shared.gatherConsent()
 
