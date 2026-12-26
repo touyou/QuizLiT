@@ -51,8 +51,8 @@ struct HomeView: View {
             .scrollDismissesKeyboard(.interactively)
             .safeAreaInset(edge: .bottom) {
                 // AdMob は広告枠の大きさを読み込み結果で変えるコードを「広告コードの改変」として配信を制限する。
-                // 枠は 320x50 のまま変えず、ATT の回答前（SDK 起動前）は空けておくだけにする。撮影中は枠も置かない。
-                if !ScreenshotFixture.isActive {
+                // 枠は 320x50 のまま変えず、ATT の回答前（SDK 起動前）は空けておくだけにする。撮影中と、18 歳未満と分かった人には枠も置かない。
+                if !ScreenshotFixture.isActive && !AgeSignal.shared.isKnownMinor {
                     Group {
                         if ads.isStarted {
                             AdBannerView(adUnitID: AdUnit.homeBanner)

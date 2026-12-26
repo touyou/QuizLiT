@@ -15,6 +15,7 @@ final class AdsStartup {
     /// 同意が取れていて ATT の回答も出ていれば起動する。同意の変更後にも呼ぶので何度呼んでもよい。
     func start() {
         guard !isStarted,
+              !AgeSignal.shared.isKnownMinor,
               ConsentManager.shared.canRequestAds,
               ATTrackingManager.trackingAuthorizationStatus != .notDetermined else { return }
         MobileAds.shared.start(completionHandler: nil)
